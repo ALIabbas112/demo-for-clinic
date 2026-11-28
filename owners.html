@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>For clinic owners | Noorcare</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Noorcare sample clinic website. Book on WhatsApp, see fees first, get reports on your phone.">
+<script src="assets/config.js"></script>
+<script src="assets/dc-runtime.js" defer></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#070F1A;background:#fff}
+button,input{font-family:inherit}
+a{color:#2457C5}a:hover{color:#070F1A}
+:focus-visible{outline:3px solid #2457C5;outline-offset:2px}
+</style>
+</helmet>
+<div style="width:100%;background:#fff;color:#070F1A;font-family:Inter,sans-serif">
+
+<!-- Navigation (on dark) -->
+<div style="position:relative;overflow:hidden;background:#070F1A;color:#fff">
+  <svg viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%"><defs><linearGradient id="gao" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#19F0A0"></stop><stop offset="0.5" stop-color="#C6F03A"></stop><stop offset="1" stop-color="#FF3DA8"></stop></linearGradient><filter id="gfo" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5" result="b"></feGaussianBlur><feMerge><feMergeNode in="b"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge></filter><radialGradient id="gvo" cx="22%" cy="50%" r="60%"><stop offset="0" stop-color="#070F1A" stop-opacity="0.95"></stop><stop offset="1" stop-color="#070F1A" stop-opacity="0"></stop></radialGradient></defs><circle cx="1120" cy="420" r="120" fill="none" stroke="url(#gao)" stroke-width="2" stroke-opacity="0.90" stroke-dasharray="40 18" filter="url(#gfo)"></circle><circle cx="1120" cy="420" r="190" fill="none" stroke="url(#gao)" stroke-width="3" stroke-opacity="0.78" stroke-dasharray="70 28" filter="url(#gfo)"></circle><circle cx="1120" cy="420" r="260" fill="none" stroke="url(#gao)" stroke-width="4" stroke-opacity="0.66" stroke-dasharray="100 38" filter="url(#gfo)"></circle><circle cx="1120" cy="420" r="330" fill="none" stroke="url(#gao)" stroke-width="5" stroke-opacity="0.54" stroke-dasharray="130 48" filter="url(#gfo)"></circle><circle cx="1120" cy="420" r="400" fill="none" stroke="url(#gao)" stroke-width="6" stroke-opacity="0.42" stroke-dasharray="160 58" filter="url(#gfo)"></circle><circle cx="1120" cy="420" r="470" fill="none" stroke="url(#gao)" stroke-width="7" stroke-opacity="0.30" stroke-dasharray="190 68" filter="url(#gfo)"></circle><line x1="1120" y1="-120" x2="1120" y2="-100" stroke="#D6FF3F" stroke-opacity="0.5" stroke-width="2" transform="rotate(0 1120 420)"></line><line x1="1120" y1="-120" x2="1120" y2="-100" stroke="#D6FF3F" stroke-opacity="0.5" stroke-width="2" transform="rotate(15 1120 420)"></line><line x1="1120" y1="-120" x2="1120" y2="-100" stroke="#D6FF3F" stroke-opacity="0.5" stroke-width="2" transform="rotate(30 1120 420)"></line><line x1="1120" y1="-120" x2="1120" y2="-100" stroke="#D6FF3F" stroke-opacity="0.5" stroke-width="2" transform="rotate(45 1120 420)"></line><line x1="1120" y1="-120" x2="1120" y2="-100" stroke="#D6FF3F" stroke-opacity="0.5" stroke-width="2" transform="rotate(60 1120 420)"></line><line x1="1120" y1="-120" x2="1120" y2="-100" stroke="#D6FF3F" stroke-opacity="0.5" stroke-width="2" transform="rotate(75 1120 420)"></line><line x1="1120" y1="-120" x2="1120" y2="-100" stroke="#D6FF3F" stroke-opacity="0.5" stroke-width="2" transform="rotate(90 1120 420)"></line><line x1="1120" y1="-120" x2="1120" y2="-100" stroke="#D6FF3F" stroke-opacity="0.5" stroke-width="2" transform="rotate(105 1120 420)"></line><line x1="1120" y1="-120" x2="1120" y2="-100" stroke="#D6FF3F" stroke-opacity="0.5" stroke-width="2" transform="rotate(120 1120 420)"></line><line x1="1120" y1="-120" x2="1120" y2="-100" stroke="#D6FF3F" stroke-opacity="0.5" stroke-width="2" transform="rotate(135 1120 420)"></line><line x1="1120" y1="-120" x2="1120" y2="-100" stroke="#D6FF3F" stroke-opacity="0.5" stroke-width="2" transform="rotate(150 1120 420)"></line><line x1="1120" y1="-120" x2="1120" y2="-100" stroke="#D6FF3F" stroke-opacity="0.5" stroke-width="2" transform="rotate(165 1120 420)"></line><line x1="1120" y1="-120" x2="1120" y2="-100" stroke="#D6FF3F" stroke-opacity="0.5" stroke-width="2" transform="rotate(180 1120 420)"></line><line x1="1120" y1="-120" x2="1120" y2="-100" stroke="#D6FF3F" stroke-opacity="0.5" stroke-width="2" transform="rotate(195 1120 420)"></line><line x1="1120" y1="-120" x2="1120" y2="-100" stroke="#D6FF3F" stroke-opacity="0.5" stroke-width="2" transform="rotate(210 1120 420)"></line><line x1="1120" y1="-120" x2="1120" y2="-100" stroke="#D6FF3F" stroke-opacity="0.5" stroke-width="2" transform="rotate(225 1120 420)"></line><line x1="1120" y1="-120" x2="1120" y2="-100" stroke="#D6FF3F" stroke-opacity="0.5" stroke-width="2" transform="rotate(240 1120 420)"></line><line x1="1120" y1="-120" x2="1120" y2="-100" stroke="#D6FF3F" stroke-opacity="0.5" stroke-width="2" transform="rotate(255 1120 420)"></line><line x1="1120" y1="-120" x2="1120" y2="-100" stroke="#D6FF3F" stroke-opacity="0.5" stroke-width="2" transform="rotate(270 1120 420)"></line><line x1="1120" y1="-120" x2="1120" y2="-100" stroke="#D6FF3F" stroke-opacity="0.5" stroke-width="2" transform="rotate(285 1120 420)"></line><line x1="1120" y1="-120" x2="1120" y2="-100" stroke="#D6FF3F" stroke-opacity="0.5" stroke-width="2" transform="rotate(300 1120 420)"></line><line x1="1120" y1="-120" x2="1120" y2="-100" stroke="#D6FF3F" stroke-opacity="0.5" stroke-width="2" transform="rotate(315 1120 420)"></line><line x1="1120" y1="-120" x2="1120" y2="-100" stroke="#D6FF3F" stroke-opacity="0.5" stroke-width="2" transform="rotate(330 1120 420)"></line><line x1="1120" y1="-120" x2="1120" y2="-100" stroke="#D6FF3F" stroke-opacity="0.5" stroke-width="2" transform="rotate(345 1120 420)"></line><g filter="url(#gfo)"><path d="M1060 420h40l16-48 24 100 20-70 16 18h60" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path></g><rect width="1440" height="760" fill="url(#gvo)"></rect></svg>
+  <header style="position:relative;z-index:2;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 28px;padding:22px clamp(16px,4vw,56px)">
+    <a href="index.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff"><svg width="40" height="40" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#D6FF3F"></rect><path d="M18 9v18M9 18h18" stroke="#070F1A" stroke-width="4" stroke-linecap="round"></path></svg><span style="font:700 24px 'Space Grotesk',sans-serif;letter-spacing:-0.02em">Noorcare</span></a>
+    <nav aria-label="Main" style="display:flex;flex-wrap:wrap;gap:4px 26px;font-size:15px;font-weight:500"><a href="index.html" style="color:#fff;text-decoration:none;padding:10px 0">Patient site</a><a href="book.html" style="color:#fff;text-decoration:none;padding:10px 0">Patient tools</a><a href="#problems" style="color:#fff;text-decoration:none;padding:10px 0">Problems solved</a><a href="#roi" style="color:#fff;text-decoration:none;padding:10px 0">Calculate your gain</a><a href="#features" style="color:#fff;text-decoration:none;padding:10px 0">Features</a><a href="console.html" style="color:#D6FF3F;text-decoration:none;padding:10px 0;font-weight:600">Live console demo</a></nav>
+    <a href="https://wa.me/?text=Hello%2C%20I%20own%20a%20clinic%20and%20want%20to%20know%20more" style="background:#fff;color:#070F1A;padding:13px 24px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;min-height:46px;display:inline-flex;align-items:center;box-shadow:0 0 28px rgba(214,255,63,0.45)">Talk to us</a>
+  </header>
+
+  <!-- Hero -->
+  <section style="position:relative;z-index:2;padding:40px clamp(16px,4vw,56px) 96px">
+    <div style="max-width:1328px;margin:0 auto;display:flex;flex-wrap:wrap;gap:56px;align-items:center">
+      <div style="flex:1 1 520px;min-width:0">
+        <div style="font:600 13px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#D6FF3F">For clinic and practice owners</div>
+        <h1 style="font:600 clamp(44px,6.2vw,92px)/0.98 'Space Grotesk',sans-serif;letter-spacing:-0.035em;margin:18px 0 0">A fuller schedule. A calmer front desk.</h1>
+        <p style="font-size:20px;line-height:1.55;color:#B8C7DA;margin:24px 0 0;max-width:620px">The patient website you just saw is only the front door. Behind it sit reminders, a live queue, records and a dashboard that show where your clinic loses money and time, then fix it.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:32px">
+          <a href="#roi" style="background:#D6FF3F;color:#070F1A;padding:16px 28px;border-radius:999px;font-weight:600;font-size:17px;text-decoration:none;min-height:52px;display:inline-flex;align-items:center">Calculate what you are losing</a>
+          <a href="#features" style="background:transparent;color:#fff;padding:16px 28px;border-radius:999px;font-weight:600;font-size:17px;text-decoration:none;min-height:52px;display:inline-flex;align-items:center;border:1.5px solid #fff">See the features</a>
+        </div>
+      </div>
+
+      <!-- Dashboard preview -->
+      <div style="flex:1 1 460px;min-width:0;background:#fff;color:#070F1A;border-radius:32px;padding:clamp(18px,2.4vw,28px)">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+          <div style="font:700 20px 'Space Grotesk',sans-serif">Today at a glance</div>
+          <span style="background:#EEFAC2;color:#2E4A15;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase">Sample data</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-top:18px">
+          <sc-for list="{{ tiles }}" as="t" hint-placeholder-count="4">
+            <div style="background:#F4F7FB;border-radius:18px;padding:14px 16px">
+              <div style="font-size:13px;color:#46607A">{{ t.l }}</div>
+              <div style="font:600 28px/1.15 'Space Grotesk',sans-serif;margin-top:4px">{{ t.v }}</div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="margin-top:22px">
+          <div style="font-size:14px;font-weight:600">Bookings this week</div>
+          <div role="img" aria-label="Bar chart of bookings per day this week, sample data" style="display:flex;align-items:flex-end;gap:10px;height:180px;margin-top:12px;border-bottom:1.5px solid #C9D6E6;padding:0 4px">
+            <sc-for list="{{ bars }}" as="b" hint-placeholder-count="7">
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;height:100%">
+                <span style="font-size:12px;font-weight:600">{{ b.v }}</span>
+                <div style="{{ b.st }}"></div>
+              </div>
+            </sc-for>
+          </div>
+          <div style="display:flex;gap:10px;padding:8px 4px 0">
+            <sc-for list="{{ bars }}" as="b" hint-placeholder-count="7">
+              <div style="flex:1;text-align:center;font-size:12px;color:#46607A">{{ b.d }}</div>
+            </sc-for>
+          </div>
+        </div>
+        <div style="margin-top:22px;background:#FFF0D2;border-radius:18px;padding:14px 16px">
+          <div style="font-weight:600;font-size:14px;color:#6B3A00">3 tomorrow bookings not yet confirmed</div>
+          <div style="font-size:13px;color:#6B3A00;margin-top:4px">One tap sends a reminder. If no reply by tonight, the slots open to the waitlist.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- Problems -->
+<section id="problems" style="padding:96px clamp(16px,4vw,56px)">
+  <div style="max-width:1328px;margin:0 auto">
+    <div style="font:600 13px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#2457C5">Problems clinic owners tell us about</div>
+    <h2 style="font:600 clamp(34px,4.4vw,60px)/1.04 'Space Grotesk',sans-serif;letter-spacing:-0.025em;margin:14px 0 0;max-width:900px">Eight leaks in a typical clinic, and the fix for each.</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:48px">
+      <sc-for list="{{ problems }}" as="q" hint-placeholder-count="8">
+        <article style="background:#F4F7FB;border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:12px">
+          <div style="font:600 14px 'Space Grotesk',sans-serif;color:#46607A">{{ q.n }}</div>
+          <div style="font:600 12px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#B42318">The leak</div>
+          <div style="font-size:16px;line-height:1.45">{{ q.pain }}</div>
+          <div style="height:1px;background:#C9D6E6"></div>
+          <div style="font:600 12px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#2457C5">The fix</div>
+          <div style="font:600 21px/1.2 'Space Grotesk',sans-serif;letter-spacing:-0.01em">{{ q.fixTitle }}</div>
+          <div style="font-size:15px;line-height:1.55;color:#46607A">{{ q.fix }}</div>
+        </article>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<!-- ROI calculator -->
+<section id="roi" style="background:#F4F7FB;padding:96px clamp(16px,4vw,56px)">
+  <div style="max-width:1328px;margin:0 auto">
+    <div style="font:600 13px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#2457C5">Calculate your gain</div>
+    <h2 style="font:600 clamp(34px,4.4vw,60px)/1.04 'Space Grotesk',sans-serif;letter-spacing:-0.025em;margin:14px 0 0;max-width:900px">What do missed appointments cost your clinic?</h2>
+    <p style="font-size:17px;line-height:1.6;color:#46607A;margin:14px 0 0;max-width:720px">Move the sliders to match your clinic. Use your real no-show rate if you know it. The recovery rate is your own assumption, since results vary by clinic and by how patients respond.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:24px;margin-top:40px;align-items:flex-start">
+      <div style="flex:1 1 520px;min-width:0;background:#fff;border-radius:32px;padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;gap:26px">
+        <sc-for list="{{ sliders }}" as="s" hint-placeholder-count="5">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px">
+              <label for="{{ s.id }}" style="font-weight:600;font-size:16px">{{ s.label }}</label>
+              <span style="font:600 22px 'Space Grotesk',sans-serif;color:#2457C5">{{ s.show }}</span>
+            </div>
+            <input id="{{ s.id }}" type="range" min="{{ s.min }}" max="{{ s.max }}" step="{{ s.step }}" value="{{ s.value }}" onInput="{{ s.set }}" style="width:100%;margin-top:10px;min-height:32px;accent-color:#2457C5">
+            <div style="display:flex;justify-content:space-between;font-size:12px;color:#46607A"><span>{{ s.lo }}</span><span>{{ s.hi }}</span></div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="flex:1 1 400px;min-width:0;background:#070F1A;color:#fff;border-radius:32px;padding:clamp(22px,3vw,36px)" aria-live="polite">
+        <div style="font:600 13px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#D6FF3F">Your estimate</div>
+        <div style="margin-top:20px">
+          <div style="font-size:15px;color:#B8C7DA">Appointments per month</div>
+          <div style="font:600 32px/1.1 'Space Grotesk',sans-serif;margin-top:4px">{{ r.appts }}</div>
+        </div>
+        <div style="margin-top:18px">
+          <div style="font-size:15px;color:#B8C7DA">Missed appointments per month</div>
+          <div style="font:600 32px/1.1 'Space Grotesk',sans-serif;margin-top:4px">{{ r.missed }}</div>
+        </div>
+        <div style="margin-top:18px">
+          <div style="font-size:15px;color:#B8C7DA">Revenue lost to no-shows each month</div>
+          <div style="font:600 32px/1.1 'Space Grotesk',sans-serif;margin-top:4px;color:#FFB4A8">{{ r.lost }}</div>
+        </div>
+        <div style="height:1px;background:#27506B;margin:24px 0"></div>
+        <div style="font-size:15px;color:#B8C7DA">Recovered with reminders and waitlist, per month</div>
+        <div style="font:600 clamp(38px,4.4vw,56px)/1.05 'Space Grotesk',sans-serif;margin-top:6px;color:#D6FF3F">{{ r.rec }}</div>
+        <div style="font-size:16px;margin-top:10px">That is <strong style="font-weight:600">{{ r.year }}</strong> a year.</div>
+        <div style="font-size:13px;line-height:1.55;color:#B8C7DA;margin-top:18px">A planning estimate, not a promise. Time saved on phone calls and extra repeat visits are not included.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section id="features" style="padding:96px clamp(16px,4vw,56px)">
+  <div style="max-width:1328px;margin:0 auto">
+    <div style="font:600 13px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#2457C5">What is included</div>
+    <h2 style="font:600 clamp(34px,4.4vw,60px)/1.04 'Space Grotesk',sans-serif;letter-spacing:-0.025em;margin:14px 0 0;max-width:900px">Nine tools, one connected system.</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;margin-top:48px">
+      <sc-for list="{{ features }}" as="f" hint-placeholder-count="9">
+        <article style="border:1px solid #D5DFEA;border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:12px">
+          <div style="width:48px;height:48px;border-radius:14px;background:#D6FF3F;display:flex;align-items:center;justify-content:center">
+            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ f.ic }}" fill="none" stroke="#070F1A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          </div>
+          <div style="font:600 22px/1.2 'Space Grotesk',sans-serif">{{ f.t }}</div>
+          <div style="font-size:15px;line-height:1.6;color:#46607A">{{ f.d }}</div>
+        </article>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<!-- Rollout and honesty -->
+<section style="background:#070F1A;color:#fff;padding:96px clamp(16px,4vw,56px)">
+  <div style="max-width:1328px;margin:0 auto;display:flex;flex-wrap:wrap;gap:56px">
+    <div style="flex:1 1 480px;min-width:0">
+      <div style="font:600 13px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#D6FF3F">Suggested rollout</div>
+      <h2 style="font:600 clamp(32px,4vw,52px)/1.05 'Space Grotesk',sans-serif;letter-spacing:-0.025em;margin:14px 0 0">Start small, switch on one thing at a time.</h2>
+      <ol style="list-style:none;margin:36px 0 0;padding:0;display:flex;flex-direction:column;gap:22px">
+        <sc-for list="{{ rollout }}" as="s" hint-placeholder-count="4">
+          <li style="display:flex;gap:18px;align-items:flex-start">
+            <div style="flex:none;width:44px;height:44px;border-radius:50%;background:#D6FF3F;color:#070F1A;display:flex;align-items:center;justify-content:center;font:700 16px 'Space Grotesk',sans-serif">{{ s.n }}</div>
+            <div><div style="font:600 20px/1.25 'Space Grotesk',sans-serif">{{ s.t }}</div><div style="font-size:15px;line-height:1.55;color:#B8C7DA;margin-top:4px">{{ s.d }}</div></div>
+          </li>
+        </sc-for>
+      </ol>
+    </div>
+    <div style="flex:1 1 400px;min-width:0;background:#10243A;border-radius:32px;padding:clamp(22px,3vw,36px)">
+      <div style="font:600 13px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#D6FF3F">Straight talk</div>
+      <div style="font:600 26px/1.15 'Space Grotesk',sans-serif;margin-top:12px">What this will not do</div>
+      <ul style="margin:20px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:14px;font-size:16px;line-height:1.55;color:#DCE6F2">
+        <li>It does not replace clinical judgment. The symptom guide only points patients to the right door.</li>
+        <li>It only works if your team uses it. Plan a short training and a named person who owns it.</li>
+        <li>WhatsApp Business and SMS providers charge their own fees, and approval can take time.</li>
+        <li>Patient data needs care. You must decide who sees what, and agree on consent and retention.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="background:#D6FF3F;padding:80px clamp(16px,4vw,56px)">
+  <div style="max-width:1328px;margin:0 auto;display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between;align-items:center">
+    <div style="flex:1 1 520px">
+      <h2 style="font:600 clamp(34px,4.6vw,64px)/1.02 'Space Grotesk',sans-serif;letter-spacing:-0.03em;margin:0">Let us look at your clinic first.</h2>
+      <p style="font-size:18px;line-height:1.55;margin:14px 0 0;max-width:600px">Share your daily patient count and your biggest headache. We will tell you honestly which two changes would help most.</p>
+    </div>
+    <a href="https://wa.me/?text=Hello%2C%20I%20own%20a%20clinic%20and%20want%20to%20know%20more" style="background:#070F1A;color:#fff;padding:18px 30px;border-radius:999px;font-weight:600;font-size:17px;text-decoration:none;min-height:54px;display:inline-flex;align-items:center">Start on WhatsApp</a>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer style="background:#070F1A;color:#fff;padding:64px clamp(16px,4vw,56px) 32px">
+  <div style="max-width:1328px;margin:0 auto">
+    <div style="display:flex;flex-wrap:wrap;gap:40px 56px;justify-content:space-between">
+      <div style="flex:1 1 280px;max-width:380px">
+        <div style="display:flex;align-items:center;gap:10px">
+          <svg width="40" height="40" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#D6FF3F"></rect><path d="M18 9v18M9 18h18" stroke="#070F1A" stroke-width="4" stroke-linecap="round"></path></svg>
+          <span style="font:700 24px 'Space Grotesk',sans-serif">Noorcare</span>
+        </div>
+        <p style="font-size:15px;line-height:1.6;color:#B8C7DA;margin:16px 0 0">Family care, diagnostics and follow-up in one place, built to respect your time and your budget.</p>
+      </div>
+      <div style="flex:1 1 200px">
+        <div style="font:600 13px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#D6FF3F">Visit</div>
+        <div style="font-size:15px;line-height:1.8;color:#DCE6F2;margin-top:12px">[Clinic address]<br>[City]<br>Mon to Sat, 9 AM to 9 PM<br>Sun, 10 AM to 2 PM</div>
+      </div>
+      <div style="flex:1 1 200px">
+        <div style="font:600 13px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#D6FF3F">Patients</div>
+        <div style="display:flex;flex-direction:column;gap:4px;margin-top:12px;font-size:15px">
+          <a href="book.html" style="color:#DCE6F2;text-decoration:none;padding:6px 0">Book online</a>
+          <a href="book.html" style="color:#DCE6F2;text-decoration:none;padding:6px 0">Symptom guide</a>
+          <a href="book.html" style="color:#DCE6F2;text-decoration:none;padding:6px 0">Fees and estimator</a>
+          <a href="book.html" style="color:#DCE6F2;text-decoration:none;padding:6px 0">FAQ</a>
+        </div>
+      </div>
+      <div style="flex:1 1 200px">
+        <div style="font:600 13px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#D6FF3F">Clinic</div>
+        <div style="display:flex;flex-direction:column;gap:4px;margin-top:12px;font-size:15px">
+          <a href="index.html" style="color:#DCE6F2;text-decoration:none;padding:6px 0">Our doctors</a>
+          <a href="index.html" style="color:#DCE6F2;text-decoration:none;padding:6px 0">Services</a>
+          <a href="index.html" style="color:#DCE6F2;text-decoration:none;padding:6px 0">Health packages</a>
+          <a href="owners.html" style="color:#DCE6F2;text-decoration:none;padding:6px 0">For clinic owners</a>
+        </div>
+      </div>
+    </div>
+    <div style="background:#10243A;border:1px solid #27425F;border-radius:18px;padding:18px 22px;margin-top:40px;font-size:15px;line-height:1.55">
+      <strong style="color:#D6FF3F;font-weight:600">In an emergency</strong> (chest pain, severe bleeding, trouble breathing, fits, unconsciousness) call Rescue 1122 in Punjab or go to the nearest hospital. Do not wait for an appointment.
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;margin-top:28px;font-size:13px;color:#8FA5BE">
+      <span>Registered clinic: [Registration no.]</span>
+      <span>Demo site content: replace all [bracketed] items and sample figures with your own.</span>
+    </div>
+  </div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc">
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { pd: 40, fee: 1500, days: 26, ns: 20, rec: 50 };
+  }
+  renderVals() {
+    const S = this.state;
+    const fmt = (n) => 'Rs ' + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    const num = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    const appts = S.pd * S.days;
+    const missed = appts * S.ns / 100;
+    const lost = missed * S.fee;
+    const recovered = lost * S.rec / 100;
+    const r = { appts: num(appts), missed: num(missed), lost: fmt(lost), rec: fmt(recovered), year: fmt(recovered * 12) };
+
+    const mk = (id, label, key, min, max, step, show, lo, hi) => ({
+      id: id, label: label, min: min, max: max, step: step, value: S[key], show: show, lo: lo, hi: hi,
+      set: (e) => this.setState({ [key]: Number(e.target.value) })
+    });
+    const sliders = [
+      mk('s-pd', 'Patients seen per day', 'pd', 10, 150, 5, num(S.pd), '10', '150'),
+      mk('s-fee', 'Average fee per visit', 'fee', 500, 5000, 100, fmt(S.fee), 'Rs 500', 'Rs 5,000'),
+      mk('s-days', 'Working days per month', 'days', 20, 30, 1, S.days + ' days', '20', '30'),
+      mk('s-ns', 'Patients who do not show up', 'ns', 0, 40, 1, S.ns + '%', '0%', '40%'),
+      mk('s-rec', 'Share of those you win back', 'rec', 10, 80, 5, S.rec + '%', '10%', '80%')
+    ];
+
+    const tiles = [
+      { l: 'Bookings today', v: '38' },
+      { l: 'Confirmed', v: '31' },
+      { l: 'Waiting now', v: '4' },
+      { l: 'Collected', v: 'Rs 61,500' }
+    ];
+    const week = [{ d: 'Mon', v: 32 }, { d: 'Tue', v: 38 }, { d: 'Wed', v: 41 }, { d: 'Thu', v: 36 }, { d: 'Fri', v: 44 }, { d: 'Sat', v: 52 }, { d: 'Sun', v: 18 }];
+    const bars = week.map((w) => ({ d: w.d, v: w.v, st: 'width:100%;max-width:44px;border-radius:10px 10px 0 0;background:' + (w.d === 'Sat' ? '#2457C5' : '#9DB7E3') + ';height:' + Math.round(w.v / 52 * 130) + 'px' }));
+
+    const problems = [
+      { n: '01', pain: 'Empty slots because patients forget or never cancel.', fixTitle: 'Two-step reminders and a waitlist', fix: 'Reminders one day and two hours before with reply-to-confirm. Unconfirmed slots offer themselves to your waitlist.' },
+      { n: '02', pain: 'The front desk phone rings all day with the same questions.', fixTitle: 'Self-service booking and answers', fix: 'Booking, fees, timings, directions and FAQs on the website and WhatsApp, so staff handle people, not repeats.' },
+      { n: '03', pain: 'Walk-in chaos, crowded corridors and unhappy patients.', fixTitle: 'Tokens and a live queue', fix: 'Patients check in by QR, wait where they like and are called when close. Reception sees the whole flow.' },
+      { n: '04', pain: 'Patients visit once and are never seen again.', fixTitle: 'Recall campaigns', fix: 'Automatic nudges for follow-ups, vaccines, repeat tests and long-term care checks, in the patient\'s language.' },
+      { n: '05', pain: 'Happy patients never write reviews, a few unhappy ones do.', fixTitle: 'A review loop that works', fix: 'A one-tap rating after every visit. High scores go to Google, low scores come privately to you first.' },
+      { n: '06', pain: 'Paper files, lost histories and repeated questions.', fixTitle: 'Searchable digital records', fix: 'Visit notes, prescriptions and reports tied to the patient\'s phone number, retrieved in seconds.' },
+      { n: '07', pain: 'Tests and services performed but not billed.', fixTitle: 'Estimate versus receipt checks', fix: 'The booking estimate is compared to the final bill and gaps are flagged at end of day.' },
+      { n: '08', pain: 'No idea which services, hours or doctors really drive income.', fixTitle: 'A dashboard you read in a minute', fix: 'Bookings, no-show rate, busiest hours, top services and repeat-visit rate, every morning.' }
+    ];
+    const features = [
+      { t: 'Smart booking', d: 'Service, doctor and time with live availability. Works on any phone, no app to install.', ic: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4' },
+      { t: 'Reminders and confirmations', d: 'WhatsApp, SMS or call prompts with reply-to-confirm and one-tap rescheduling.', ic: 'M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8M10 20a2 2 0 004 0' },
+      { t: 'Live queue and tokens', d: 'QR check-in, a waiting-room display and a message when the patient is two tokens away.', ic: 'M3 12h4l2-6 4 12 2-6h6' },
+      { t: 'Patient records', d: 'Visit summaries, prescriptions and reports linked to a phone number, with simple access rules.', ic: 'M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7' },
+      { t: 'Recall campaigns', d: 'Follow-ups, vaccine dates and refill reminders sent at the right time, automatically.', ic: 'M4 12a8 8 0 0114-5l2 2M20 4v5h-5M20 12a8 8 0 01-14 5l-2-2M4 20v-5h5' },
+      { t: 'Review engine', d: 'Rating requests after visits, public sharing for good scores, private follow-up for the rest.', ic: 'M12 2.8l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 17l-5.8 3.3 1.4-6.4L2.7 9.5l6.5-.7z' },
+      { t: 'Fee estimator and billing', d: 'Patients see the cost before they come. Staff get itemised receipts and unbilled-item alerts.', ic: 'M4 7h16v12H4zM4 11h16M8 15h3' },
+      { t: 'WhatsApp inbox', d: 'One shared inbox for patient messages, with quick replies for common questions.', ic: 'M4 5h16v11H9l-5 4z' },
+      { t: 'Analytics dashboard', d: 'No-show rate, busy hours, top services, repeat visits and revenue by doctor.', ic: 'M5 20V10M12 20V4M19 20v-7' }
+    ];
+    const rollout = [
+      { n: '1', t: 'Publish the website and fee list', d: 'Services, doctors, hours and prices go live. Patients can already find you and ask questions.' },
+      { n: '2', t: 'Turn on booking and reminders', d: 'Start with one doctor or one service. Watch your no-show rate for two weeks.' },
+      { n: '3', t: 'Add the live queue', d: 'Introduce tokens and QR check-in once the front desk is comfortable with online bookings.' },
+      { n: '4', t: 'Switch on recall and reviews', d: 'Now that records and visits are flowing, automate follow-ups and review requests.' }
+    ];
+    return { tiles, bars, problems, sliders, r, features, rollout };
+  }
+}
+</script>
+</body>
+</html>

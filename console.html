@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Noorcare Owner Console</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: left rail on desktop, scrolling tab bar on phones; one working surface per tab. Dark, single theme by choice. */
+:root{
+  --bg:#070F1A; --surface:#0E1B2C; --raise:#14263B; --line:#233A55; --text:#E8EFF8; --muted:#9FB3C8;
+  --lime:#D6FF3F; --ink:#070F1A;
+  --s-new:#FFB020; --s-confirmed:#5B9BFF; --s-arrived:#B28CFF; --s-done:#3DDC97; --s-noshow:#FF6B6B; --s-cancelled:#7F93AB;
+  --display:'Space Grotesk',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{background:var(--bg);color:var(--text)}
+body{margin:0;font:15px/1.5 var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--lime)}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.shell{max-width:1280px;margin:0 auto;padding-block:20px 64px;display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+.rail{flex:0 0 220px;position:sticky;top:env(safe-area-inset-top,0px);display:flex;flex-direction:column;gap:6px;padding-top:4px}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.brand b{font:700 20px var(--display);letter-spacing:-.02em;display:block;line-height:1.1}
+.brand small{color:var(--muted);font-size:12px}
+.tabs{display:flex;flex-direction:column;gap:4px}
+.tab{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 14px;border-radius:12px;color:var(--muted);text-decoration:none;font-weight:600;min-height:44px;border:1px solid transparent}
+.tab:hover{color:var(--text);background:var(--surface)}
+.tab[aria-current=page]{background:var(--lime);color:var(--ink)}
+.tab .n{font-size:12px;background:var(--raise);color:var(--text);border-radius:999px;padding:2px 8px}
+.tab[aria-current=page] .n{background:var(--ink);color:var(--lime)}
+.main{flex:1 1 560px;min-width:0}
+h1{font:600 clamp(28px,4vw,40px)/1.05 var(--display);letter-spacing:-.03em;margin:0}
+h2{font:600 20px var(--display);margin:0;letter-spacing:-.01em}
+h3{font:600 16px var(--display);margin:0}
+.sub{color:var(--muted);margin:8px 0 0;max-width:68ch}
+.eyebrow{font:600 12px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--lime)}
+.banner{background:var(--raise);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:16px 0 0;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;font-size:14px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-top:20px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.kpi .v{font:600 clamp(26px,3vw,34px)/1.05 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-top:6px}
+.kpi .l{color:var(--muted);font-size:13px}
+.kpi .h{font-size:12px;color:var(--muted);margin-top:6px}
+.bad{color:var(--s-noshow)} .good{color:var(--s-done)} .warn{color:var(--s-new)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px;margin-top:20px;min-width:0}
+.panel-h{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:baseline;margin-bottom:14px}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.col{flex:1 1 320px;min-width:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--text);font-weight:600;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{border-color:var(--text)}
+.btn.pri{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.btn.wa{background:#1FAF5A;border-color:#1FAF5A;color:#04140A}
+.btn.sm{min-height:38px;padding:0 14px;font-size:14px}
+.btn.danger{color:var(--s-noshow);border-color:#5A2A33}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;border:1px solid currentColor}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.st-new{color:var(--s-new)}.st-confirmed{color:var(--s-confirmed)}.st-arrived{color:var(--s-arrived)}.st-done{color:var(--s-done)}.st-noshow{color:var(--s-noshow)}.st-cancelled{color:var(--s-cancelled)}
+.appt{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding:14px 0;border-top:1px solid var(--line)}
+.appt:first-of-type{border-top:0;padding-top:0}
+.appt .who{flex:1 1 230px;min-width:0}
+.appt .who b{display:block;font-size:16px}
+.appt .who span{color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+.appt .tm{flex:0 0 84px;font:600 16px var(--display);font-variant-numeric:tabular-nums}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+label{display:block;font-weight:600;font-size:13px;color:var(--muted);margin-bottom:6px}
+input,select,textarea{width:100%;min-height:46px;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px}
+textarea{min-height:140px;resize:vertical;line-height:1.5}
+.f{flex:1 1 200px;min-width:0}
+.board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(240px,1fr);gap:12px;overflow-x:auto;padding-bottom:10px;margin-top:20px}
+.lane{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:12px;min-height:200px}
+.lane-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font:600 14px var(--display)}
+.card{background:var(--raise);border-radius:14px;padding:12px;margin-top:8px}
+.card b{display:block}.card small{color:var(--muted);display:block;overflow-wrap:anywhere}
+.card .acts{margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--muted);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+.bar{height:10px;border-radius:99px;background:var(--raise);overflow:hidden;min-width:80px}
+.bar i{display:block;height:100%;background:var(--lime);border-radius:99px}
+.chart text{fill:var(--muted);font:11px var(--body)}
+.chart .grid-l{stroke:var(--line);stroke-width:1}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--muted);margin-top:8px;flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+.seg button{border:0;background:transparent;border-radius:999px;min-height:36px;padding:0 14px;font-weight:600;color:var(--muted);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--lime);color:var(--ink)}
+.modal-bg{position:fixed;inset:0;background:rgba(3,8,14,.78);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal{background:var(--surface);border:1px solid var(--line);border-radius:22px;max-width:620px;width:100%;max-height:92vh;overflow:auto;padding:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{min-height:38px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:transparent;font-weight:600;font-size:14px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--text);color:var(--ink);border-color:var(--text)}
+.pb{border-top:1px solid var(--line);padding:18px 0;display:flex;flex-wrap:wrap;gap:12px 24px}
+.pb:first-of-type{border-top:0;padding-top:4px}
+.pb .p{flex:1 1 260px;min-width:0}.pb .s{flex:1 1 300px;min-width:0}
+.pb .stat{font:600 22px/1.15 var(--display);color:var(--lime)}
+.pb ul{margin:8px 0 0;padding-left:18px;color:var(--text)}
+.pb li{margin:4px 0}
+.note{color:var(--muted);font-size:13px}
+.empty{color:var(--muted);padding:18px 0}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--lime);color:var(--ink);padding:10px 18px;border-radius:999px;font-weight:700;z-index:60}
+@media(max-width:860px){
+  .rail{flex:1 1 100%;position:static}
+  .brand{margin-bottom:6px}
+  .tabs{flex-direction:row;overflow-x:auto;padding-bottom:6px}
+  .tab{white-space:nowrap}
+}
+@media(prefers-reduced-motion:no-preference){.btn{transition:background .15s,border-color .15s}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <div class="brand">
+      <svg width="38" height="38" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#D6FF3F"/><path d="M18 9v18M9 18h18" stroke="#070F1A" stroke-width="4" stroke-linecap="round"/></svg>
+      <div><b>Noorcare</b><small>Owner console · private</small></div>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+  </aside>
+  <main class="main" id="view" aria-live="polite"></main>
+</div>
+<div id="overlay"></div>
+<div id="toast"></div>
+
+<script>
+(function(){
+'use strict';
+var KEY='noorcare-owner-v1';
+var SERVICES=[
+  {n:'General Medicine',d:'Dr. Ayesha Rehman',f:1500,recall:14},
+  {n:'Child Health',d:'Dr. Bilal Ahmed',f:1500,recall:30},
+  {n:'Dental Check-up',d:'Dr. Hamza Qureshi',f:1500,recall:180},
+  {n:"Women's Health",d:'Dr. Sana Iqbal',f:2500,recall:60},
+  {n:'Lab Tests',d:'Lab team',f:800,recall:0}
+];
+var TIMES=['09:00 AM','09:30 AM','10:00 AM','10:30 AM','11:00 AM','11:30 AM','12:00 PM','04:00 PM','04:30 PM','05:00 PM','05:30 PM','06:00 PM','06:30 PM','07:00 PM','07:30 PM','08:00 PM'];
+var STATUS={new:'New',confirmed:'Confirmed',arrived:'Arrived',done:'Done',noshow:'No-show',cancelled:'Cancelled'};
+var LANES=['new','confirmed','arrived','done','noshow','cancelled'];
+var MONTHS=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+var TEMPLATES=[
+  {id:'confirm',n:'Confirm booking',t:'Assalam o Alaikum {name}, your {service} with {doctor} at {clinic} is confirmed for {date} at {time}. Ref {ref}. Please arrive 10 minutes early with your ID. Reply 1 to confirm, 2 to reschedule, 3 to cancel.'},
+  {id:'r24',n:'Reminder, day before',t:'Hello {name}, a reminder from {clinic}: {service} tomorrow, {date} at {time}. Reply 1 to confirm, 2 to reschedule, 3 to cancel.'},
+  {id:'r2',n:'Reminder, 2 hours before',t:'Hello {name}, your visit at {clinic} is today at {time}. Reply 1 if you are on your way, or 2 if you need to change it.'},
+  {id:'late',n:'Doctor running late',t:'Hello {name}, {doctor} is running about 15 minutes behind today. Your slot is {time}. Sorry for the wait, we will call you in as soon as possible.'},
+  {id:'resched',n:'Offer new time',t:'Hello {name}, we need to move your {service} on {date}. Could you do another time today or tomorrow? Reply with what suits you and we will confirm.'},
+  {id:'noshow',n:'Missed visit, rebook',t:'Hello {name}, we missed you at {clinic} today at {time}. We hope all is well. Reply here and we will find you a new slot this week.'},
+  {id:'review',n:'Thank you and review',t:'Thank you for visiting {clinic}, {name}. How was your experience? Reply with 1 to 5 stars. If it was 4 or 5, a Google review helps other families find us.'},
+  {id:'recall',n:'Check-in or recall',t:'Hello {name}, this is {clinic}. It has been a while since your {service}. Would you like a check-up slot this week? Reply YES and we will book it.'},
+  {id:'waitlist',n:'Slot opened, fill it',t:'Hello {name}, a slot opened at {clinic} today at {time}. Reply YES in the next 15 minutes to take it.'},
+  {id:'dir',n:'Directions and parking',t:'Hello {name}, find {clinic} at [clinic address]. Parking: [parking]. Call [clinic phone] if you cannot find us.'}
+];
+var PLAYBOOK=[
+  {id:'noshow',title:'Patients book and do not come',stat:'About 23% average no-show rate across healthcare',why:'Every empty slot is fixed cost with no income. A study of 3.5 million visits across 1,626 primary care practices found nearly 32% of patients with a no-show never returned, against about 19% of those with none.',fix:['Send the day-before and 2-hour reminders from the Messages tab, every booking, no exceptions.','Ask for 1 / 2 / 3 replies (confirm, change, cancel) so you learn early.','Keep to logistics in WhatsApp. Never put a diagnosis or test result in a message.'],tab:'board',src:[['athenahealth: no-shows and retention','https://www.athenahealth.com/resources/blog/no-show-effect-even-one-missed-appointment-risks-retention'],['Whapi: clinics and WhatsApp reminders','https://whapi.cloud/blog/how-clinics-cut-no-shows-with-whatsapp-appointment-reminders']],caveat:'Vendor case studies claim a drop from 31% to 10% with WhatsApp reminders. That is not independently verified. Measure your own rate on the Reports tab before and after.'},
+  {id:'lastmin',title:'A cancelled slot stays empty',stat:'Fill window: minutes, not hours',why:'A cancellation known the day before can be refilled. One found at the door cannot.',fix:['Cancel or no-show a booking here, then send the "Slot opened" message to the patients on your recall list.','Ask for replies within 15 minutes, first YES gets the slot.'],tab:'messages',src:[['Whapi: reminder timing and slot backfill','https://whapi.cloud/blog/how-clinics-cut-no-shows-with-whatsapp-appointment-reminders']],caveat:'The 15-minute cascade is a common pattern, not a measured result.'},
+  {id:'followup',title:'New patients never return',stat:'Up to 80 to 95% may not book a follow-up (vendor estimate)',why:'Acquiring a patient costs far more than keeping one. A Canadian clinic network estimates 5 to 25 times more.',fix:['Use the Check-in list on Reports. It lists patients past their usual return window with nobody booked.','Send the recall message in the Messages tab once, in your own voice.','Ask every patient: "When should we see you next?" Book it before they leave.'],tab:'reports',src:[['Medimap: follow-up systems','https://medimap.ca/learn/the-hidden-money-sink-ineffective-follow-up-systems']],caveat:'Medimap does not cite sources for most of these figures. Treat them as directional.'},
+  {id:'chat',title:'Bookings get lost in WhatsApp chats',stat:'No search, no status, no history',why:'A busy chat list hides who is confirmed, who is waiting and who owes a reply. Staff change, chats are on one phone.',fix:['The website sends every booking in the same format with a reference number. Paste it into Inbox and it becomes a card.','Work from Today and Board, not from the chat list.','Keep one clinic number for patients and use WhatsApp Business labels as a backup.'],tab:'inbox',src:[],caveat:'This console does not read WhatsApp for you. It does not send messages by itself. You paste in, and a tap opens WhatsApp with the message ready. Automatic sending needs the WhatsApp Business Platform through an approved provider.'},
+  {id:'phone',title:'Phones ring while the front desk is busy',stat:'60% of callers hang up after about a minute on hold (vendor estimate)',why:'Callers who cannot get through book somewhere else.',fix:['Put the website booking link and the WhatsApp number on the phone greeting, the door and your Google profile.','Answer WhatsApp booking messages from this console in batches, twice an hour.'],tab:'inbox',src:[['Medimap: follow-up systems','https://medimap.ca/learn/the-hidden-money-sink-ineffective-follow-up-systems']],caveat:''},
+  {id:'reviews',title:'Unhappy patients tell Google, not you',stat:'One bad review costs more than one hard conversation',why:'Private feedback gives you a chance to fix it first.',fix:['The website feedback form sends 1 to 3 star comments privately to your WhatsApp. 4 to 5 star patients are sent to Google.','Reply to private feedback the same day using the Messages tab.'],tab:'messages',src:[],caveat:''},
+  {id:'numbers',title:'You do not know your numbers',stat:'Revenue lost to no-shows, busiest hours, repeat share',why:'Without a weekly number, problems stay anecdotes.',fix:['Open Reports every Monday. Look at four things: no-show rate, revenue lost, busiest hours, check-in list.','Send yourself the end-of-day summary from Reports each evening.'],tab:'reports',src:[],caveat:'All figures here come from the bookings you enter. If staff skip status updates, the numbers will be wrong.'},
+  {id:'privacy',title:'Patient details on personal phones',stat:'Privacy and trust risk',why:'Names, phones and reasons for visit sit in chats on staff phones.',fix:['Use one clinic WhatsApp Business number, not personal ones.','Send only date, time, doctor and clinic name. Keep medical detail for the visit.','Check your local rules on patient data before storing records.'],tab:'setup',src:[],caveat:'This is practical guidance, not legal advice.'}
+];
+
+/* ---------- helpers ---------- */
+function $(s,r){return (r||document).querySelector(s)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function pad(n){return n<10?'0'+n:''+n}
+function iso(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function fromIso(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
+function addDays(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x}
+function fmtDate(s){var d=fromIso(s);return d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})}
+function tmin(t){var m=/(\d{1,2}):(\d{2})\s*(AM|PM)/i.exec(t||'');if(!m)return 0;var h=+m[1]%12;if(m[3].toUpperCase()==='PM')h+=12;return h*60+ +m[2]}
+function rs(n){return 'Rs '+Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,',')}
+function pct(a,b){return b?Math.round(a/b*100):0}
+function waPhone(p){var d=String(p||'').replace(/\D/g,'');if(d.indexOf('00')===0)d=d.slice(2);if(d.charAt(0)==='0')d='92'+d.slice(1);return d}
+function waUrl(phone,text){var n=waPhone(phone);return 'https://wa.me/'+n+'?text='+encodeURIComponent(text)}
+function today(){return iso(new Date())}
+function toast(m){var t=$('#toast');t.innerHTML='<div class="toast">'+esc(m)+'</div>';clearTimeout(toast.h);toast.h=setTimeout(function(){t.innerHTML=''},2200)}
+function copy(text){
+  function fb(){var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('Copied')}catch(e){toast('Select the text and copy it')}ta.remove()}
+  try{navigator.clipboard.writeText(text).then(function(){toast('Copied')},fb)}catch(e){fb()}
+}
+
+/* ---------- state ---------- */
+var S={appts:[],settings:{clinic:'Noorcare Clinic',clinicWa:'',ownerWa:''},checks:{},demo:false};
+var UI={tab:'today',range:30,modal:null,parsed:null,csv:false};
+function load(){try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);if(o&&o.appts){S=o;S.settings=S.settings||{};S.checks=S.checks||{};return true}}}catch(e){}return false}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+function seed(){
+  var r=42;function rnd(){r|=0;r=r+0x6D2B79F5|0;var t=Math.imul(r^r>>>15,1|r);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}
+  var names=['Ayesha Khan','Bilal Raza','Sana Malik','Hamza Iqbal','Fatima Noor','Usman Ali','Zainab Shah','Ahmed Hassan','Maryam Butt','Kashif Mehmood','Hina Tariq','Imran Qureshi','Rabia Aslam','Saad Farooq','Nimra Javed','Faisal Chaudhry','Amna Siddiqui','Tariq Mahmood','Sadia Anwar','Omar Sheikh','Iqra Yousaf','Naveed Akhtar','Mehwish Ali','Asad Rauf','Kiran Bibi','Waqas Ahmad','Samina Kausar','Danish Nawaz','Hira Baig','Adnan Gill','Shazia Perveen','Junaid Khalid','Rukhsana Begum','Salman Dar','Lubna Rashid','Yasir Hussain','Farah Naz','Shahid Latif','Bushra Amin','Nadeem Abbas'];
+  var pts=names.map(function(n,i){return {name:n,phone:'03'+(10+i%9)+(1000000+Math.floor(rnd()*8999999)),fav:Math.floor(rnd()*5)}});
+  var out=[],now=new Date(),nowMin=now.getHours()*60+now.getMinutes(),n=1;
+  for(var off=-30;off<=3;off++){
+    var d=addDays(now,off),dow=d.getDay(),count=dow===0?4+Math.floor(rnd()*3):7+Math.floor(rnd()*7);
+    var used={};
+    for(var k=0;k<count;k++){
+      var p=pts[Math.floor(rnd()*pts.length)],sv=rnd()<.6?p.fav:Math.floor(rnd()*5),ti=Math.floor(rnd()*TIMES.length);
+      if(used[ti])continue;used[ti]=1;
+      var svc=SERVICES[sv],t=TIMES[ti],st,x=rnd(),mt=tmin(t);
+      if(off<0){st=x<.76?'done':(x<.9?'noshow':'cancelled')}
+      else if(off===0){
+        if(mt<nowMin-40)st=x<.8?'done':'noshow';else if(mt<nowMin+15)st='arrived';else st=x<.7?'confirmed':'new';
+      }else st=x<.55?'confirmed':'new';
+      out.push({id:'a'+n,ref:'NC-'+(1000+n*7),name:p.name,phone:p.phone,service:svc.n,doctor:svc.d,date:iso(d),time:t,fee:svc.f,status:st,who:'Myself',channel:'WhatsApp',source:rnd()<.7?'Website':'Phone',created:iso(addDays(d,-1))});
+      n++;
+    }
+  }
+  S.appts=out;S.demo=true;S.settings={clinic:'Noorcare Clinic',clinicWa:'',ownerWa:''};save();
+}
+
+/* ---------- parsing a pasted WhatsApp booking ---------- */
+function parseMsg(t){
+  var kv={};
+  t.split(/\r?\n/).forEach(function(l){var m=/^\s*\*?([A-Za-z ]{2,18}?)\*?\s*:\s*(.+?)\s*$/.exec(l);if(m)kv[m[1].trim().toLowerCase()]=m[2].replace(/\*/g,'').trim()});
+  var refm=/#\s*([A-Za-z]{2}-\d{3,6})/.exec(t);
+  var pm=kv.phone||((/(\+?\d[\d\s-]{8,}\d)/.exec(t)||[])[1])||'';
+  var svc=SERVICES[0];
+  SERVICES.forEach(function(s){if((kv.service||t).toLowerCase().indexOf(s.n.toLowerCase())>-1)svc=s});
+  var date=today(),dm=/(\d{1,2})\s*(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)/i.exec(kv.day||t);
+  if(dm){var now=new Date(),y=now.getFullYear(),d=new Date(y,MONTHS.indexOf(dm[2].toLowerCase()),+dm[1]);if(d<addDays(now,-180))d=new Date(y+1,d.getMonth(),d.getDate());date=iso(d)}
+  else if(/tomorrow/i.test(kv.day||''))date=iso(addDays(new Date(),1));
+  var tm=/(\d{1,2}):(\d{2})\s*(AM|PM)/i.exec(kv.time||t),time=tm?pad(+tm[1])+':'+tm[2]+' '+tm[3].toUpperCase():'';
+  var fee=/(\d[\d,]*)/.exec(kv.fee||''),fv=fee?+fee[1].replace(/,/g,''):svc.f;
+  return {ref:refm?refm[1].toUpperCase():'WA-'+Math.floor(1000+Math.random()*9000),name:kv.name||'',phone:pm.trim(),service:svc.n,doctor:kv.doctor||svc.d,date:date,time:TIMES.indexOf(time)>-1?time:TIMES[2],fee:fv,who:kv['for']||'Myself',channel:kv['reply by']||'WhatsApp',source:'Website',found:{name:!!kv.name,phone:!!pm,time:TIMES.indexOf(time)>-1,date:!!dm||/tomorrow/i.test(kv.day||''),ref:!!refm}};
+}
+
+/* ---------- selectors ---------- */
+function byDate(a,b){return a.date<b.date?-1:a.date>b.date?1:tmin(a.time)-tmin(b.time)}
+function inRange(days){var from=iso(addDays(new Date(),-days+1)),to=today();return S.appts.filter(function(a){return a.date>=from&&a.date<=to})}
+function find(id){for(var i=0;i<S.appts.length;i++)if(S.appts[i].id===id)return S.appts[i]}
+function future(phone){var t=today();return S.appts.some(function(a){return waPhone(a.phone)===waPhone(phone)&&a.date>=t&&(a.status==='new'||a.status==='confirmed')})}
+function recallList(){
+  var last={};S.appts.filter(function(a){return a.status==='done'}).sort(byDate).forEach(function(a){last[waPhone(a.phone)]=a});
+  var out=[];Object.keys(last).forEach(function(k){var a=last[k],sv=SERVICES.filter(function(s){return s.n===a.service})[0];if(!sv||!sv.recall)return;
+    var age=Math.round((new Date()-fromIso(a.date))/864e5);if(age>=sv.recall&&age<=sv.recall*4&&!future(a.phone))out.push({a:a,age:age})});
+  return out.sort(function(x,y){return y.age-x.age}).slice(0,12);
+}
+function winback(){
+  var out=[],seen={};S.appts.filter(function(a){return a.status==='noshow'}).sort(byDate).reverse().forEach(function(a){var k=waPhone(a.phone);if(seen[k])return;seen[k]=1;if(!future(a.phone)&&a.date>=iso(addDays(new Date(),-30)))out.push(a)});
+  return out.slice(0,12);
+}
+function fill(tpl,a){
+  var m={name:(a.name||'').split(' ')[0]||'there',service:a.service,doctor:a.doctor,date:fmtDate(a.date),time:a.time,ref:a.ref,fee:rs(a.fee),clinic:S.settings.clinic||'our clinic'};
+  return tpl.replace(/\{(\w+)\}/g,function(_,k){return m[k]!=null?m[k]:'{'+k+'}'});
+}
+
+/* ---------- views ---------- */
+function apptRow(a,withDate){
+  var acts='';
+  if(a.status==='new')acts+=btn('confirmed',a.id,'Confirm','pri sm');
+  if(a.status==='confirmed')acts+=btn('arrived',a.id,'Arrived','pri sm')+btn('noshow',a.id,'No-show','danger sm');
+  if(a.status==='arrived')acts+=btn('done',a.id,'Mark done','pri sm');
+  if(a.status==='new'||a.status==='confirmed')acts+=btn('cancelled',a.id,'Cancel','sm');
+  if(a.status==='done'||a.status==='noshow'||a.status==='cancelled')acts+=btn('confirmed',a.id,'Reopen','sm');
+  acts+='<button class="btn wa sm" data-act="msg" data-id="'+a.id+'">WhatsApp</button>';
+  return '<div class="appt"><div class="tm">'+esc(withDate?fmtDate(a.date)+' ':'')+esc(a.time)+'</div><div class="who"><b>'+esc(a.name||'(no name)')+'</b><span>'+esc(a.service)+' · '+esc(a.doctor)+' · '+esc(a.phone)+' · '+esc(a.ref)+'</span></div><span class="pill st-'+a.status+'">'+STATUS[a.status]+'</span><div class="acts">'+acts+'</div></div>';
+}
+function btn(to,id,label,cls){return '<button class="btn '+cls+'" data-act="set" data-to="'+to+'" data-id="'+id+'">'+label+'</button>'}
+function head(eyebrow,title,sub){return '<div class="eyebrow">'+eyebrow+'</div><h1>'+title+'</h1><p class="sub">'+sub+'</p>'+(S.demo?'<div class="banner"><span>Showing demo patients and bookings so you can try everything. Clear them in Setup before real use.</span><button class="btn sm" data-act="cleardemo">Clear demo data</button></div>':'')}
+
+function vToday(){
+  var t=today(),list=S.appts.filter(function(a){return a.date===t}).sort(byDate);
+  var cnt=function(s){return list.filter(function(a){return a.status===s}).length};
+  var expected=list.filter(function(a){return a.status!=='cancelled'});
+  var collected=list.filter(function(a){return a.status==='done'}).reduce(function(s,a){return s+a.fee},0);
+  var pending=list.filter(function(a){return a.status==='new'});
+  var r30=inRange(30),done=r30.filter(function(a){return a.status==='done'}).length,ns=r30.filter(function(a){return a.status==='noshow'}).length;
+  var upcoming=S.appts.filter(function(a){return a.date>t&&a.status!=='cancelled'}).sort(byDate).slice(0,6);
+  var h=head('Today · '+fmtDate(t),'Today at the clinic','Every booking for today, with the one next action for each. WhatsApp opens with the right message already written.');
+  h+='<div class="grid">'+
+    kpi('Booked today',expected.length,cnt('done')+' done, '+cnt('arrived')+' in clinic')+
+    kpi('Waiting for confirmation',pending.length,pending.length?'Send confirmations now':'All confirmed',pending.length?'warn':'good')+
+    kpi('Collected today',rs(collected),'From completed visits')+
+    kpi('No-show rate, 30 days',pct(ns,done+ns)+'%',ns+' missed of '+(done+ns)+' booked visits',pct(ns,done+ns)>15?'bad':'')+
+  '</div>';
+  h+='<section class="panel"><div class="panel-h"><h2>Today\'s list</h2><span class="note">Sorted by time</span></div>'+(list.length?list.map(function(a){return apptRow(a)}).join(''):'<div class="empty">No bookings today. Paste a WhatsApp booking in Inbox to add one.</div>')+'</section>';
+  h+='<section class="panel"><div class="panel-h"><h2>Coming up</h2><span class="note">Next bookings after today</span></div>'+(upcoming.length?upcoming.map(function(a){return apptRow(a,true)}).join(''):'<div class="empty">Nothing booked ahead yet.</div>')+'</section>';
+  return h;
+}
+function kpi(l,v,h,c){return '<div class="kpi"><div class="l">'+l+'</div><div class="v '+(c||'')+'">'+v+'</div><div class="h">'+h+'</div></div>'}
+
+function vInbox(){
+  var h=head('Inbox','Turn WhatsApp messages into bookings','Patients book on the website. Their details arrive in your WhatsApp in a fixed format. Paste the message here and it becomes a booking card. Walk-ins and phone calls go in the form below.');
+  h+='<section class="panel"><div class="panel-h"><h2>1. Paste a booking message</h2></div><label for="paste">Message from WhatsApp</label><textarea id="paste" placeholder="*NEW BOOKING* #NC-4821&#10;Service: Dental Check-up&#10;Doctor: Dr. Hamza Qureshi&#10;Day: Sat, 14 Nov&#10;Time: 05:00 PM&#10;Name: Ayesha Khan&#10;Phone: 0300 1234567"></textarea><div class="row" style="margin-top:12px"><button class="btn pri" data-act="parse">Read message</button><button class="btn" data-act="sample">Paste a sample</button></div>';
+  if(UI.parsed)h+=parsedForm(UI.parsed);
+  h+='</section>';
+  h+='<section class="panel"><div class="panel-h"><h2>2. Add a walk-in or phone booking</h2></div>'+formFields({ref:'WK-'+Math.floor(1000+Math.random()*9000),name:'',phone:'',service:SERVICES[0].n,date:today(),time:TIMES[2],source:'Phone'},'m')+'<div style="margin-top:12px"><button class="btn pri" data-act="addmanual">Add booking</button></div></section>';
+  return h;
+}
+function formFields(p,pre){
+  var o='<div class="row">'+
+    '<div class="f"><label for="'+pre+'-name">Patient name</label><input id="'+pre+'-name" value="'+esc(p.name)+'" autocomplete="off"></div>'+
+    '<div class="f"><label for="'+pre+'-phone">Mobile (WhatsApp)</label><input id="'+pre+'-phone" value="'+esc(p.phone)+'" inputmode="tel" autocomplete="off"></div></div>'+
+    '<div class="row" style="margin-top:12px"><div class="f"><label for="'+pre+'-svc">Service</label><select id="'+pre+'-svc">'+SERVICES.map(function(s){return '<option'+(s.n===p.service?' selected':'')+'>'+esc(s.n)+'</option>'}).join('')+'</select></div>'+
+    '<div class="f"><label for="'+pre+'-date">Date</label><input id="'+pre+'-date" type="date" value="'+esc(p.date)+'"></div>'+
+    '<div class="f"><label for="'+pre+'-time">Time</label><select id="'+pre+'-time">'+TIMES.map(function(x){return '<option'+(x===p.time?' selected':'')+'>'+x+'</option>'}).join('')+'</select></div></div>'+
+    '<input type="hidden" id="'+pre+'-ref" value="'+esc(p.ref)+'"><input type="hidden" id="'+pre+'-src" value="'+esc(p.source||'Website')+'">';
+  return o;
+}
+function parsedForm(p){
+  var miss=[];if(!p.found.name)miss.push('name');if(!p.found.phone)miss.push('phone');if(!p.found.time)miss.push('time');if(!p.found.date)miss.push('date');
+  return '<div style="border-top:1px solid var(--line);margin-top:18px;padding-top:18px"><h3>Check the details</h3><p class="note" style="margin:6px 0 14px">'+(miss.length?'Could not find: '+miss.join(', ')+'. Fill them in below.':'Everything was found. Change anything that looks wrong.')+' Reference '+esc(p.ref)+'.</p>'+formFields(p,'p')+'<div style="margin-top:12px"><button class="btn pri" data-act="addparsed">Add to board</button></div></div>';
+}
+function readForm(pre){
+  function v(id){var e=$('#'+pre+'-'+id);return e?e.value.trim():''}
+  var sv=SERVICES.filter(function(s){return s.n===v('svc')})[0]||SERVICES[0];
+  return {ref:v('ref'),name:v('name'),phone:v('phone'),service:sv.n,doctor:sv.d,date:v('date')||today(),time:v('time'),fee:UI.parsed&&pre==='p'?UI.parsed.fee:sv.f,status:'new',who:'Myself',channel:'WhatsApp',source:v('src')||'Website',created:today()};
+}
+
+function vBoard(){
+  var h=head('Board','Every booking by stage','Move a booking along as the patient moves. This is the screen to leave open on the front desk.');
+  var from=iso(addDays(new Date(),-1)),list=S.appts.filter(function(a){return a.date>=from}).sort(byDate);
+  h+='<div class="board">'+LANES.map(function(st){
+    var items=list.filter(function(a){return a.status===st});
+    return '<div class="lane"><div class="lane-h"><span class="pill st-'+st+'">'+STATUS[st]+'</span><span class="note">'+items.length+'</span></div>'+
+      (items.length?items.slice(0,12).map(function(a){return '<div class="card"><b>'+esc(a.name||'(no name)')+'</b><small>'+esc(fmtDate(a.date))+' '+esc(a.time)+'</small><small>'+esc(a.service)+'</small><div class="acts">'+cardActs(a)+'</div></div>'}).join(''):'<div class="empty" style="padding:8px 0">None</div>')+'</div>';
+  }).join('')+'</div><p class="note">Showing yesterday onwards.</p>';
+  return h;
+}
+function cardActs(a){
+  var o='';
+  if(a.status==='new')o+=btn('confirmed',a.id,'Confirm','pri sm');
+  if(a.status==='confirmed')o+=btn('arrived',a.id,'Arrived','pri sm')+btn('noshow',a.id,'No-show','danger sm');
+  if(a.status==='arrived')o+=btn('done',a.id,'Done','pri sm');
+  if(a.status==='done'||a.status==='noshow'||a.status==='cancelled')o+=btn('confirmed',a.id,'Reopen','sm');
+  return o+'<button class="btn wa sm" data-act="msg" data-id="'+a.id+'">WhatsApp</button>';
+}
+
+function vMessages(){
+  var h=head('Messages','Ready-to-send WhatsApp messages','Pick a booking, pick a message, tap send. Wording is kept to date, time and clinic name. Edit it in the box before you send.');
+  var t=today(),list=S.appts.filter(function(a){return a.date>=t&&(a.status==='new'||a.status==='confirmed')}).sort(byDate).slice(0,8);
+  h+='<section class="panel"><div class="panel-h"><h2>Needs a message soon</h2><span class="note">Upcoming bookings, nearest first</span></div>'+(list.length?list.map(function(a){return apptRow(a,true)}).join(''):'<div class="empty">No upcoming bookings.</div>')+'</section>';
+  h+='<section class="panel"><div class="panel-h"><h2>Message library</h2><span class="note">{name}, {date}, {time} fill in automatically</span></div><div class="scroll"><table><tbody>'+TEMPLATES.map(function(x){return '<tr><td style="white-space:nowrap"><b>'+esc(x.n)+'</b></td><td class="note">'+esc(x.t)+'</td></tr>'}).join('')+'</tbody></table></div></section>';
+  return h;
+}
+
+function chart(days){
+  var W=700,H=200,L=30,B=24,T=10,n=days.length,bw=(W-L)/n,max=1;
+  days.forEach(function(d){max=Math.max(max,d.done+d.ns+d.cx)});
+  max=Math.ceil(max/2)*2;var ph=H-B-T;
+  var s='<svg class="chart" viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Daily visits: completed, no-show and cancelled">';
+  for(var g=0;g<=2;g++){var y=T+ph-ph*g/2;s+='<line class="grid-l" x1="'+L+'" x2="'+W+'" y1="'+y+'" y2="'+y+'"/><text x="'+(L-6)+'" y="'+(y+4)+'" text-anchor="end">'+Math.round(max*g/2)+'</text>'}
+  days.forEach(function(d,i){
+    var x=L+i*bw+bw*.18,w=bw*.64,y=T+ph,segs=[[d.done,'#3DDC97'],[d.ns,'#FF6B6B'],[d.cx,'#7F93AB']];
+    segs.forEach(function(sg){if(!sg[0])return;var h=ph*sg[0]/max;y-=h;s+='<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+h.toFixed(1)+'" rx="2" fill="'+sg[1]+'"/>'});
+    if(i%2===0||n<=8)s+='<text x="'+(x+w/2).toFixed(1)+'" y="'+(H-6)+'" text-anchor="middle">'+d.l+'</text>';
+  });
+  return s+'</svg><div class="legend"><span><i style="background:#3DDC97"></i>Completed</span><span><i style="background:#FF6B6B"></i>No-show</span><span><i style="background:#7F93AB"></i>Cancelled</span></div>';
+}
+function vReports(){
+  var R=UI.range,list=inRange(R);
+  var done=list.filter(function(a){return a.status==='done'}),ns=list.filter(function(a){return a.status==='noshow'}),cx=list.filter(function(a){return a.status==='cancelled'});
+  var coll=done.reduce(function(s,a){return s+a.fee},0),lost=ns.reduce(function(s,a){return s+a.fee},0);
+  var cnt={};S.appts.filter(function(a){return a.status==='done'}).forEach(function(a){var k=waPhone(a.phone);cnt[k]=(cnt[k]||0)+1});
+  var pts=Object.keys(cnt),rep=pts.filter(function(k){return cnt[k]>1}).length;
+  var h=head('Reports','How the clinic is doing','Worked out from the bookings and statuses entered here. If a status is missing, the number is wrong, so keep statuses current.');
+  h+='<div style="margin-top:16px" class="seg" role="group" aria-label="Period"><button data-act="range" data-r="7" aria-pressed="'+(R===7)+'">7 days</button><button data-act="range" data-r="30" aria-pressed="'+(R===30)+'">30 days</button></div>';
+  h+='<div class="grid">'+kpi('Visits completed',done.length,'Of '+list.length+' bookings')+kpi('Collected',rs(coll),'Completed visits')+kpi('No-show rate',pct(ns.length,done.length+ns.length)+'%',ns.length+' missed visits',pct(ns.length,done.length+ns.length)>15?'bad':'good')+kpi('Lost to no-shows',rs(lost),'Fees on missed visits','bad')+kpi('Cancelled',cx.length,pct(cx.length,list.length)+'% of bookings')+kpi('Returning patients',pct(rep,pts.length)+'%',rep+' of '+pts.length+' have visited more than once')+'</div>';
+  var days=[],nd=Math.min(R,14);for(var i=nd-1;i>=0;i--){var d=iso(addDays(new Date(),-i)),L=S.appts.filter(function(a){return a.date===d});days.push({l:fromIso(d).getDate()+'/'+(fromIso(d).getMonth()+1),done:L.filter(function(a){return a.status==='done'}).length,ns:L.filter(function(a){return a.status==='noshow'}).length,cx:L.filter(function(a){return a.status==='cancelled'}).length})}
+  h+='<section class="panel"><div class="panel-h"><h2>Daily visits, last '+nd+' days</h2></div>'+chart(days)+'</section>';
+  var maxS=1,rows=SERVICES.map(function(sv){var L=list.filter(function(a){return a.service===sv.n}),d=L.filter(function(a){return a.status==='done'}),x=L.filter(function(a){return a.status==='noshow'});var rev=d.reduce(function(s,a){return s+a.fee},0);maxS=Math.max(maxS,rev);return {n:sv.n,d:d.length,x:x.length,rev:rev,r:pct(x.length,d.length+x.length)}});
+  h+='<section class="panel"><div class="panel-h"><h2>By service</h2></div><div class="scroll"><table><thead><tr><th>Service</th><th>Done</th><th>No-show</th><th>No-show rate</th><th>Collected</th><th></th></tr></thead><tbody>'+rows.map(function(r){return '<tr><td>'+esc(r.n)+'</td><td>'+r.d+'</td><td>'+r.x+'</td><td class="'+(r.r>15?'bad':'')+'">'+r.r+'%</td><td>'+rs(r.rev)+'</td><td><div class="bar"><i style="width:'+Math.round(r.rev/maxS*100)+'%"></i></div></td></tr>'}).join('')+'</tbody></table></div></section>';
+  var hrs={};list.forEach(function(a){var k=a.time;hrs[k]=(hrs[k]||0)+1});var mh=1;TIMES.forEach(function(t){mh=Math.max(mh,hrs[t]||0)});
+  h+='<section class="panel"><div class="panel-h"><h2>Busiest times</h2><span class="note">Bookings per slot, to plan staff and reminders</span></div>'+TIMES.map(function(t){var c=hrs[t]||0;return '<div style="display:flex;align-items:center;gap:12px;margin:6px 0"><span style="flex:0 0 76px;font-variant-numeric:tabular-nums" class="note">'+t+'</span><div class="bar" style="flex:1"><i style="width:'+Math.round(c/mh*100)+'%"></i></div><span style="flex:0 0 28px;text-align:right;font-variant-numeric:tabular-nums">'+c+'</span></div>'}).join('')+'</section>';
+  var rc=recallList(),wb=winback();
+  h+='<div class="row"><section class="panel col"><div class="panel-h"><h2>Check-in list</h2><span class="note">Past their usual return time, nothing booked</span></div>'+(rc.length?rc.map(function(x){return '<div class="appt"><div class="who"><b>'+esc(x.a.name)+'</b><span>'+esc(x.a.service)+' · last visit '+x.age+' days ago</span></div><button class="btn wa sm" data-act="msg" data-id="'+x.a.id+'" data-tpl="recall">Send check-in</button></div>'}).join(''):'<div class="empty">Nobody is overdue.</div>')+'</section>'+
+   '<section class="panel col"><div class="panel-h"><h2>Win-back list</h2><span class="note">Missed a visit, nothing rebooked</span></div>'+(wb.length?wb.map(function(a){return '<div class="appt"><div class="who"><b>'+esc(a.name)+'</b><span>'+esc(a.service)+' · missed '+esc(fmtDate(a.date))+'</span></div><button class="btn wa sm" data-act="msg" data-id="'+a.id+'" data-tpl="noshow">Rebook message</button></div>'}).join(''):'<div class="empty">Everyone has rebooked.</div>')+'</section></div>';
+  var tl=S.appts.filter(function(a){return a.date===today()}),td=tl.filter(function(a){return a.status==='done'}),tn=tl.filter(function(a){return a.status==='noshow'});
+  var rep1='*'+(S.settings.clinic||'Clinic')+' · '+fmtDate(today())+'*\nBooked: '+tl.filter(function(a){return a.status!=='cancelled'}).length+'\nCompleted: '+td.length+'\nNo-shows: '+tn.length+'\nCollected: '+rs(td.reduce(function(s,a){return s+a.fee},0))+'\nStill waiting for confirmation: '+S.appts.filter(function(a){return a.date>today()&&a.status==='new'}).length+'\nNo-show rate (30 days): '+pct(inRange(30).filter(function(a){return a.status==='noshow'}).length,inRange(30).filter(function(a){return a.status==='noshow'||a.status==='done'}).length)+'%';
+  h+='<section class="panel"><div class="panel-h"><h2>End-of-day summary for your WhatsApp</h2></div><textarea id="eod" readonly style="min-height:170px">'+esc(rep1)+'</textarea><div class="row" style="margin-top:12px"><button class="btn" data-act="copyeod">Copy</button><a class="btn wa" target="_blank" rel="noopener" href="'+esc(waUrl(S.settings.ownerWa||'',rep1))+'">Send to my WhatsApp</a></div>'+(S.settings.ownerWa?'':'<p class="note">Add your own number in Setup so this opens your chat. Until then you choose the contact in WhatsApp.</p>')+'</section>';
+  return h;
+}
+
+function vPlaybook(){
+  var h=head('Playbook','Problems clinics face, and what to do','Researched from published studies and clinic software vendors. Each problem points to the part of this console that handles it. Tick it off as you put it in place.');
+  var done=PLAYBOOK.filter(function(p){return S.checks[p.id]}).length;
+  h+='<div class="banner"><span><b>'+done+' of '+PLAYBOOK.length+'</b> in place</span><span class="note">Vendor figures are marked. Test against your own data.</span></div>';
+  h+='<section class="panel">'+PLAYBOOK.map(function(p){
+    return '<div class="pb"><div class="p"><div class="stat">'+esc(p.stat)+'</div><h3 style="margin-top:8px">'+esc(p.title)+'</h3><p class="note" style="margin:6px 0 0">'+esc(p.why)+'</p></div><div class="s"><ul>'+p.fix.map(function(f){return '<li>'+esc(f)+'</li>'}).join('')+'</ul>'+(p.caveat?'<p class="note" style="margin:10px 0 0"><b>Caution.</b> '+esc(p.caveat)+'</p>':'')+(p.src.length?'<p class="note" style="margin:10px 0 0">Sources: '+p.src.map(function(s){return '<a target="_blank" rel="noopener" href="'+esc(s[1])+'">'+esc(s[0])+'</a>'}).join(' · ')+'</p>':'')+'<div class="row" style="margin-top:12px;align-items:center"><button class="chip" data-act="check" data-id="'+p.id+'" aria-pressed="'+!!S.checks[p.id]+'">'+(S.checks[p.id]?'In place':'Mark as in place')+'</button><a class="btn sm" href="#'+p.tab+'">Open '+p.tab+'</a></div></div></div>';
+  }).join('')+'</section>';
+  return h;
+}
+
+function vSetup(){
+  var s=S.settings;
+  var h=head('Setup','Clinic details','These fill your messages and open the right WhatsApp chats.');
+  h+='<section class="panel"><div class="row"><div class="f"><label for="s-clinic">Clinic name</label><input id="s-clinic" value="'+esc(s.clinic)+'"></div><div class="f"><label for="s-cwa">Clinic WhatsApp number</label><input id="s-cwa" value="'+esc(s.clinicWa||'')+'" inputmode="tel" placeholder="923001234567"></div><div class="f"><label for="s-owa">Your own WhatsApp (for daily summary)</label><input id="s-owa" value="'+esc(s.ownerWa||'')+'" inputmode="tel" placeholder="923001234567"></div></div><div class="row" style="margin-top:14px"><button class="btn pri" data-act="savesettings">Save</button></div><p class="note" style="margin-top:12px">Use digits with country code, for example 923001234567. The website uses the same clinic number: set WA_NUMBER at the top of the booking page script.</p></section>';
+  h+='<section class="panel"><div class="panel-h"><h2>Your data</h2></div><p class="note" style="margin:0 0 12px">Stored in this browser only. It does not sync to other phones or computers, so use one device for the front desk or copy the export regularly.</p><div class="row"><button class="btn" data-act="csv">Export bookings as CSV</button><button class="btn" data-act="reseed">Load demo data</button><button class="btn danger" data-act="clearall">Delete all bookings</button></div>'+(UI.csv?'<textarea id="csvbox" readonly style="margin-top:12px;min-height:180px;font:12px/1.4 ui-monospace,Menlo,monospace">'+esc(csvText())+'</textarea><div style="margin-top:10px"><button class="btn sm" data-act="copycsv">Copy CSV</button></div>':'')+'</section>';
+  h+='<section class="panel"><h2>What this console can and cannot do</h2><ul class="note" style="line-height:1.7"><li>It organises bookings, shows the numbers and writes the messages.</li><li>It does not connect to WhatsApp. You paste messages in, and each send button opens WhatsApp for you to press send.</li><li>Automatic reminders and replies need the WhatsApp Business Platform through an approved provider, plus patient consent.</li><li>It is not a medical record. Keep clinical notes in a proper system.</li></ul></section>';
+  return h;
+}
+function csvText(){var c=['ref,date,time,name,phone,service,doctor,fee,status,source'];S.appts.slice().sort(byDate).forEach(function(a){c.push([a.ref,a.date,a.time,a.name,a.phone,a.service,a.doctor,a.fee,a.status,a.source].map(function(x){return '"'+String(x==null?'':x).replace(/"/g,'""')+'"'}).join(','))});return c.join('\n')}
+
+/* ---------- modal ---------- */
+function modalHtml(){
+  var m=UI.modal;if(!m)return '';
+  var a=find(m.id);if(!a)return '';
+  var tpl=TEMPLATES.filter(function(x){return x.id===m.tpl})[0]||TEMPLATES[0];
+  var text=m.text!=null&&m.tplLoaded===tpl.id?m.text:fill(tpl.t,a);
+  return '<div class="modal-bg" data-act="closemodal"><div class="modal" role="dialog" aria-modal="true" aria-label="WhatsApp message" data-stop="1"><div class="panel-h"><h2>Message '+esc(a.name)+'</h2><button class="btn sm" data-act="closemodal">Close</button></div><div class="note">'+esc(a.service)+' · '+esc(fmtDate(a.date))+' '+esc(a.time)+' · '+esc(a.phone)+'</div><div class="chips">'+TEMPLATES.map(function(x){return '<button class="chip" data-act="tpl" data-t="'+x.id+'" aria-pressed="'+(x.id===tpl.id)+'">'+esc(x.n)+'</button>'}).join('')+'</div><label for="mtext">Message</label><textarea id="mtext">'+esc(text)+'</textarea><div class="row" style="margin-top:14px"><a class="btn wa" id="mlink" target="_blank" rel="noopener" href="'+esc(waUrl(a.phone,text))+'">Open WhatsApp</a><button class="btn" data-act="copymsg">Copy</button></div><p class="note" style="margin-top:12px">WhatsApp opens with this text ready. You still press send there.</p></div></div>';
+}
+
+/* ---------- render ---------- */
+var VIEWS={today:vToday,inbox:vInbox,board:vBoard,messages:vMessages,reports:vReports,playbook:vPlaybook,setup:vSetup};
+var LABELS={today:'Today',inbox:'Inbox',board:'Board',messages:'Messages',reports:'Reports',playbook:'Playbook',setup:'Setup'};
+function render(keepScroll){
+  var y=window.scrollY;
+  var counts={today:S.appts.filter(function(a){return a.date===today()&&a.status!=='cancelled'}).length,board:S.appts.filter(function(a){return a.status==='new'}).length};
+  $('#tabs').innerHTML=Object.keys(VIEWS).map(function(k){return '<a class="tab" href="#'+k+'"'+(UI.tab===k?' aria-current="page"':'')+'>'+LABELS[k]+(counts[k]?'<span class="n">'+counts[k]+'</span>':'')+'</a>'}).join('');
+  $('#view').innerHTML=VIEWS[UI.tab]();
+  $('#overlay').innerHTML=modalHtml();
+  if(keepScroll)window.scrollTo(0,y);
+}
+function route(){var h=(location.hash||'').replace('#','');UI.tab=VIEWS[h]?h:'today';UI.modal=null;render();window.scrollTo(0,0)}
+window.addEventListener('hashchange',route);
+
+/* ---------- events ---------- */
+document.addEventListener('input',function(e){
+  if(e.target.id==='mtext'&&UI.modal){var a=find(UI.modal.id);UI.modal.text=e.target.value;UI.modal.tplLoaded=UI.modal.tpl;var l=$('#mlink');if(l&&a)l.href=waUrl(a.phone,e.target.value)}
+});
+document.addEventListener('click',function(e){
+  var t=e.target.closest('[data-act]');if(!t)return;
+  if(t.getAttribute('data-act')==='closemodal'&&e.target.closest('[data-stop]')&&!e.target.closest('button[data-act=closemodal]'))return;
+  var act=t.getAttribute('data-act'),id=t.getAttribute('data-id');
+  if(act==='set'){var a=find(id);if(a){a.status=t.getAttribute('data-to');save();render(true);toast(a.name+': '+STATUS[a.status]);}}
+  else if(act==='msg'){var ap=find(id);var tp=t.getAttribute('data-tpl')||(ap.status==='new'?'confirm':ap.status==='noshow'?'noshow':ap.status==='done'?'review':ap.date===today()?'r2':'r24');UI.modal={id:id,tpl:tp};render(true)}
+  else if(act==='closemodal'){UI.modal=null;render(true)}
+  else if(act==='tpl'){UI.modal.tpl=t.getAttribute('data-t');UI.modal.text=null;render(true)}
+  else if(act==='copymsg'){copy($('#mtext').value)}
+  else if(act==='sample'){var d=addDays(new Date(),1);$('#paste').value='*NEW BOOKING* #NC-'+Math.floor(1000+Math.random()*8999)+'\nService: Dental Check-up\nDoctor: Dr. Hamza Qureshi\nDay: '+d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})+'\nTime: 05:00 PM\nName: Ayesha Khan\nPhone: 0300 1234567\nFor: Myself\nReply by: WhatsApp\nFee: Rs 1,500\nSource: Website'}
+  else if(act==='parse'){var txt=$('#paste').value;if(!txt.trim()){toast('Paste a message first');return}UI.parsed=parseMsg(txt);render(true)}
+  else if(act==='addparsed'||act==='addmanual'){
+    var pre=act==='addparsed'?'p':'m',n=readForm(pre);
+    if(n.name.length<2||waPhone(n.phone).length<10){toast('Add a name and a phone number');return}
+    if(S.appts.some(function(x){return x.ref===n.ref&&n.ref.indexOf('WK-')!==0})){toast('That reference is already on the board');return}
+    n.id='a'+Date.now();S.appts.push(n);UI.parsed=null;save();location.hash='#board';toast('Added '+n.name);
+  }
+  else if(act==='range'){UI.range=+t.getAttribute('data-r');render(true)}
+  else if(act==='copyeod'){copy($('#eod').value)}
+  else if(act==='check'){S.checks[id]=!S.checks[id];save();render(true)}
+  else if(act==='savesettings'){S.settings.clinic=$('#s-clinic').value.trim()||'Clinic';S.settings.clinicWa=waPhone($('#s-cwa').value);S.settings.ownerWa=waPhone($('#s-owa').value);save();toast('Saved')}
+  else if(act==='csv'){UI.csv=!UI.csv;render(true)}
+  else if(act==='copycsv'){copy($('#csvbox').value)}
+  else if(act==='reseed'){seed();render(true);toast('Demo data loaded')}
+  else if(act==='clearall'||act==='cleardemo'){S.appts=[];S.demo=false;save();render(true);toast('Cleared')}
+});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&UI.modal){UI.modal=null;render(true)}});
+
+if(!load())seed();
+route();
+})();
+</script>
+</body>
+</html>
